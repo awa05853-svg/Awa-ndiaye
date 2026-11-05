@@ -5,7 +5,7 @@ import profilePhoto from "./assets/profile.jpeg"
 import hackeusePhoto from "./assets/hackeuse-de-la-semaine.jpeg"
 import cvPdf from "./assets/CV_Awa_Ndiaye.pdf"
 
-// Jefandikoo assets (Moodboard, 3 Logos, Goodies: Badge, Casquette, Tasse, Brouette)
+// Jefandikoo assets (Moodboard, 3 Logos, Goodies: Badge, Casquette, Tasse, Brouette, Brandguideline Sheet & PDF)
 import jefandikooMoodboard from "./assets/jefandikoo/moodboard.jpg"
 import jefandikooLogoWhite from "./assets/jefandikoo/logo-white.png"
 import jefandikooLogoGreen from "./assets/jefandikoo/logo-green.png"
@@ -14,6 +14,8 @@ import jefandikooBadge from "./assets/jefandikoo/badge.png"
 import jefandikooCasquette from "./assets/jefandikoo/casquette.png"
 import jefandikooTasse from "./assets/jefandikoo/tasse.png"
 import jefandikooBrouette from "./assets/jefandikoo/brouette.jpg"
+import jefandikooBrandSheet from "./assets/jefandikoo/brandguidelines-sheet.jpg"
+import jefandikooBrandDoc from "./assets/jefandikoo/brandguidelines-sheet.pdf"
 
 // Jangum Jigeen assets (2 Affiches, Facture)
 import jangumAfficheMockup from "./assets/jangum-jigeen/affiche-mockup.jpg"
@@ -949,7 +951,7 @@ interface JefandikooModalProps {
 
 function JefandikooModal({ isOpen, onClose }: JefandikooModalProps) {
   const [activeTab, setActiveTab] = useState<
-    "all" | "moodboard" | "logos" | "goodies" | "charte"
+    "all" | "brandsheet" | "moodboard" | "logos" | "goodies" | "charte"
   >("all")
   const [lightboxImg, setLightboxImg] = useState<{ src: string; title: string } | null>(
     null
@@ -1038,7 +1040,7 @@ function JefandikooModal({ isOpen, onClose }: JefandikooModalProps) {
                 Identité Visuelle & UX
               </span>
               <span className="text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-brand-blue/20 text-brand-blue border border-brand-blue/30">
-                8 Visuels & Déclinaisons
+                Brandguidelines & Déclinaisons
               </span>
             </div>
             <h2
@@ -1051,9 +1053,9 @@ function JefandikooModal({ isOpen, onClose }: JefandikooModalProps) {
               </span>
             </h2>
             <p className="text-gray-400 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-              Conception complète de l&apos;identité graphique, création des
-              déclinaisons de logos (blanc, vert, jaune), élaboration du moodboard
-              applicatif et modélisation des goodies personnalisés (badges, casquettes,
+              Conception complète de l&apos;identité graphique : Brandguideline Sheet
+              (charte complète & document PDF), déclinaisons de logos (blanc, vert, jaune),
+              moodboard applicatif, packaging alimentaire et goodies personnalisés (badges, casquettes,
               tasses, brouette).
             </p>
           </div>
@@ -1082,7 +1084,8 @@ function JefandikooModal({ isOpen, onClose }: JefandikooModalProps) {
         {/* Tab filters */}
         <div className="px-6 sm:px-8 pt-4 pb-2 bg-gray-50 border-b border-gray-100 flex flex-wrap gap-2">
           {[
-            { id: "all", label: "Vue d'ensemble (8)" },
+            { id: "all", label: "Vue d'ensemble" },
+            { id: "brandsheet", label: "Brandguideline Sheet (Planche & PDF)" },
             { id: "moodboard", label: "Moodboard Complet" },
             { id: "logos", label: "Déclinaisons du Logo (3)" },
             { id: "goodies", label: "Goodies & Mockups (4)" },
@@ -1104,6 +1107,114 @@ function JefandikooModal({ isOpen, onClose }: JefandikooModalProps) {
 
         {/* Modal Body */}
         <div className="p-6 sm:p-8 overflow-y-auto space-y-8">
+          {/* Section: Brandguideline Sheet (Document & Image) */}
+          {(activeTab === "all" || activeTab === "brandsheet") && (
+            <div className="bg-gradient-to-br from-green-50/70 via-white to-amber-50/50 rounded-3xl p-6 sm:p-8 border border-brand-green/20 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-brand-green text-white">
+                      Document Officiel & Visuel Clé
+                    </span>
+                    <span className="text-[11px] font-medium text-gray-500">
+                      Planche HD & Guide de marque
+                    </span>
+                  </div>
+                  <h3 className="font-display font-semibold text-gray-900 text-lg sm:text-xl">
+                    Brandguideline Sheet Jëfandikoo
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 mt-1 max-w-2xl">
+                    Synthèse intégrale : typographies officielles (Acumin Variable Concept Black & Poppins),
+                    palette chromatique (#01B501, #FFC815, #FFFFFF), maquette mobile, papeterie & cartes de visite,
+                    badge Awa Ndiaye (Région de Louga), packagings alimentaires (Farine d&apos;arachide, Niébé, Arachide 500g),
+                    tabliers et goodies textiles.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <a
+                    href={jefandikooBrandDoc}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-brand-green text-white text-xs font-semibold rounded-full hover:bg-brand-green-dark transition-all duration-200 shadow-sm"
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    Consulter le PDF
+                  </a>
+                  <a
+                    href={jefandikooBrandDoc}
+                    download="Brandguideline_Sheet_Jefandikoo.pdf"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 text-xs font-semibold rounded-full hover:border-brand-green hover:text-brand-green transition-all duration-200 shadow-xs"
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Télécharger le PDF
+                  </a>
+                  <button
+                    onClick={() =>
+                      setLightboxImg({
+                        src: jefandikooBrandSheet,
+                        title: "Brandguideline Sheet Jëfandikoo — Planche Haute Définition",
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+                  >
+                    🔍 Agrandir l&apos;image
+                  </button>
+                </div>
+              </div>
+
+              {/* Image preview banner */}
+              <div
+                className="group relative rounded-2xl overflow-hidden border border-brand-green/20 bg-white cursor-pointer shadow-sm hover:shadow-lg transition-all duration-300"
+                onClick={() =>
+                  setLightboxImg({
+                    src: jefandikooBrandSheet,
+                    title: "Brandguideline Sheet Jëfandikoo — Planche Haute Définition",
+                  })
+                }
+              >
+                <img
+                  src={jefandikooBrandSheet}
+                  alt="Brandguideline Sheet complète Jëfandikoo avec typographies, couleurs, packagings et goodies"
+                  className="w-full h-auto max-h-[540px] object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gray-950/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                  <span className="px-5 py-2.5 bg-white/95 backdrop-blur-sm text-gray-900 text-xs font-semibold rounded-full shadow-xl flex items-center gap-2">
+                    🔍 Cliquer pour voir en très haute définition
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
           {/* Section 1: Moodboard */}
           {(activeTab === "all" || activeTab === "moodboard") && (
             <div>
@@ -1650,8 +1761,8 @@ function Projects() {
       num: "02",
       title: "Jëfandikoo",
       subtitle: "Produire · Transformer · Valoriser",
-      tags: ["Identité Visuelle", "Moodboard", "3 Logos", "Goodies"],
-      desc: "Conception complète de l'identité de marque, des 3 déclinaisons de logos (blanc, vert, jaune), du moodboard applicatif et des goodies personnalisés (badges, casquettes, tasses, brouette).",
+      tags: ["Identité Visuelle", "Brandguidelines", "Moodboard", "3 Logos", "Goodies"],
+      desc: "Conception complète de l'identité de marque : Brandguideline Sheet (document & planche visuelle), 3 déclinaisons de logos (blanc, vert, jaune), moodboard applicatif et modélisation des goodies personnalisés (badges, casquettes, tasses, brouette).",
       accent: "green",
       live: true,
     },
@@ -1731,12 +1842,58 @@ function Projects() {
                     {/* Rich Visual Preview for Jefandikoo */}
                     {p.id === "jefandikoo" && (
                       <div className="mt-5 pt-5 border-t border-gray-100">
-                        <p className="text-[11px] font-semibold tracking-wider text-gray-400 uppercase mb-3 flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-green" />
-                          Visuels & Réalisations créés pour ce projet :
-                        </p>
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <p className="text-[11px] font-semibold tracking-wider text-gray-400 uppercase flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand-green" />
+                            Visuels & Réalisations créés pour ce projet :
+                          </p>
+                          <a
+                            href={jefandikooBrandDoc}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-green hover:underline cursor-pointer"
+                            title="Consulter le document Brandguidelines en PDF"
+                          >
+                            <svg
+                              width="13"
+                              height="13"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                              <polyline points="14 2 14 8 20 8"></polyline>
+                              <line x1="16" y1="13" x2="8" y2="13"></line>
+                              <line x1="16" y1="17" x2="8" y2="17"></line>
+                              <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            Document Brandguidelines (PDF) ↗
+                          </a>
+                        </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                          {/* Brandguideline Sheet */}
+                          <div
+                            onClick={() => setJefandikooModalOpen(true)}
+                            className="group/img relative rounded-xl overflow-hidden border border-brand-green/30 bg-gray-50 h-24 sm:h-28 cursor-pointer hover:shadow-md transition-all duration-200"
+                            title="Brandguideline Sheet Jefandikoo"
+                          >
+                            <img
+                              src={jefandikooBrandSheet}
+                              alt="Brandguideline Sheet Jefandikoo"
+                              className="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-300"
+                              loading="lazy"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end p-2">
+                              <span className="text-[10px] font-semibold text-white leading-tight">
+                                Brandguidelines
+                              </span>
+                            </div>
+                          </div>
+
                           {/* Moodboard preview */}
                           <div
                             onClick={() => setJefandikooModalOpen(true)}
@@ -1810,7 +1967,7 @@ function Projects() {
                           {/* Goodies: Casquette */}
                           <div
                             onClick={() => setJefandikooModalOpen(true)}
-                            className="hidden lg:flex group/img relative rounded-xl overflow-hidden border border-gray-200 bg-gray-50 h-24 sm:h-28 p-1 items-center justify-center cursor-pointer hover:shadow-md transition-all duration-200"
+                            className="group/img relative rounded-xl overflow-hidden border border-gray-200 bg-gray-50 h-24 sm:h-28 p-1 flex items-center justify-center cursor-pointer hover:shadow-md transition-all duration-200"
                             title="Casquette & Goodies Jefandikoo"
                           >
                             <img
@@ -1985,21 +2142,22 @@ function Projects() {
 function Parcours() {
   const steps = [
     {
-      title: "Assistante digitale & UX/UI Designer",
-      org: "Sonatel Academy · Orange Digital Center",
+      title: "Assistante Digitale & UX/UI Designer (2026)",
+      org: "Orange Digital Center · Sonatel Academy",
       accent: "green",
       skills: [
-        "Outils numériques",
-        "Communication digitale",
-        "Design Graphique",
-        "UX/UI",
-        "Figma & Canva",
-        "Gestion de projet",
-        "Travail collaboratif",
+        "UX/UI Design",
+        "Vibe Coding",
+        "Antigravity & Lovable",
+        "Figma & Figma Make",
+        "WordPress & Web",
+        "Canva & Création Graphique",
+        "Community Management",
+        "Gestion de projet (Trello, Notion)",
       ],
     },
     {
-      title: "Licence en Sociologie",
+      title: "Licence en Sociologie (2023)",
       org: "Université Numérique Cheikh Hamidou Kane (UNCHK)",
       accent: "blue",
       skills: [
@@ -2010,15 +2168,25 @@ function Parcours() {
       ],
     },
     {
-      title: "Compétences Bureautiques & Outils",
-      org: "Certification & Pratique Continue",
+      title: "Expériences Professionnelles de Terrain (2021 – 2025)",
+      org: "SENICO (2025) · Tilis Group (2024) · MTBL Group (2021)",
       accent: "green",
       skills: [
-        "Microsoft Word",
-        "Microsoft Excel",
-        "PowerPoint",
+        "Rigueur opérationnelle",
+        "Organisation & gestion des flux",
+        "Sens du relationnel & écoute",
+        "Travail d'équipe & dynamisme",
+      ],
+    },
+    {
+      title: "Certifications & Formations Complémentaires",
+      org: "CRE Saint-Louis · 3FPT Podor · Lycée de Guéoul",
+      accent: "blue",
+      skills: [
+        "Attestation Word, Excel & PowerPoint (CRE)",
+        "Modélisme & Coupe (3FPT)",
+        "Baccalauréat L2",
         "Dactylographie rapide",
-        "Google Workspace",
       ],
     },
   ]
